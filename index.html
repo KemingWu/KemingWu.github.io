@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="keywords" content="Keming Wu, Tsinghua University, Multimodal Large Language Model, MLLM, Reinforcement Learning, Agentic RL, Reward Modeling, World Modeling" />
-  <meta name="description" content="Keming Wu's academic homepage — Ph.D. Student at Tsinghua University working on Multimodal Large Language Models, Reinforcement Learning, Agentic RL, and Reward Modeling." />
+  <meta name="description" content="Keming Wu, Ph.D. student at Tsinghua University. I study how multimodal agents learn to find and verify visual evidence through reward modeling and reinforcement learning." />
   <meta name="google-site-verification" content="yy_3iiS_X6pJdegdwitJMrH0LRLHXwpjrV9RKLXxKjg" />
-  <meta name="theme-color" content="#04060d" />
-  <meta property="og:title" content="Keming Wu" />
-  <meta property="og:description" content="Ph.D. student at Tsinghua University. Multimodal LLMs, reinforcement learning, agentic RL, reward modeling and world models." />
-  <link rel="shortcut icon" href="myIcon.ico" />
+  <meta name="theme-color" content="#fbfcff" />
+  <meta property="og:title" content="Keming Wu | Tsinghua University" />
+  <meta property="og:description" content="When should a model look again? My research on visual generation, reward modeling and agentic reinforcement learning." />
+  <link rel="icon" href="files/icon/orbit.svg" type="image/svg+xml" />
   <link rel="preload" href="files/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="files/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="jemdoc.css?v=20261124" type="text/css" />
+  <link rel="stylesheet" href="jemdoc.css?v=20261217" type="text/css" />
   <title>Keming Wu | Tsinghua University</title>
   <script>
     (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
@@ -25,14 +25,12 @@
 </head>
 <body>
 
-  <!-- Night sky: CSS nebula underneath, WebGL stars on top. Each .slot below is an empty
-       box where the stars gather into a figure: the initials KMW, the research loop, and a globe. -->
   <div class="nebula" aria-hidden="true"></div>
   <canvas id="sky" aria-hidden="true"></canvas>
 
   <nav class="nav" aria-label="Primary Navigation">
     <div class="nav-inner wrap">
-      <a href="#about" class="brand">Keming <em>Wu</em></a>
+      <a href="#about" class="brand"><img src="files/icon/orbit.svg" alt="" width="34" height="34" />Keming <em>Wu</em></a>
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#research">Research</a>
@@ -40,6 +38,14 @@
         <a href="#papers">Papers</a>
         <a href="#labs">Labs</a>
         <a href="#background">Service</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="sky-ctl">
+        <span class="sky-name" aria-hidden="true">Daybreak</span>
+        <button class="sky-pause" type="button" aria-label="Pause the sky animation" aria-pressed="false">
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.2" height="12" rx="1"/><rect x="13.8" y="6" width="3.2" height="12" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        </button>
       </div>
     </div>
     <div class="nav-progress" aria-hidden="true"></div>
@@ -50,116 +56,147 @@
     <!-- ===================== Hero / About ===================== -->
     <section id="about" class="hero wrap" data-sky="aurora">
       <div class="hero-text">
-        <div class="avatar rise"><img src="./files/avatar/person11.jpg" alt="Keming Wu" /></div>
-        <p class="kicker rise">Ph.D. Student &middot; Tsinghua University</p>
-        <h1 class="hero-name rise">Keming <em>Wu</em><span class="cn">吴科明</span></h1>
-        <p class="tagline rise">teaching multimodal models to <span class="w-world">see</span>, <span class="w-reward">judge</span>, and <span class="w-rl">act</span>.</p>
+        <header class="identity rise">
+          <img class="avatar" src="./files/avatar/person11.jpg" width="112" height="112" alt="Keming Wu" />
+          <div>
+            <h1 class="hero-name">Keming <em>Wu</em><span class="cn" lang="zh-Hans">吴科明</span></h1>
+            <p>Ph.D. student at <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a></p>
+          </div>
+        </header>
+        <p class="tagline rise">When should a model <em>look again?</em></p>
         <p class="lede rise">
-          I am a Ph.D. student at the <a href="https://www.thss.tsinghua.edu.cn/" target="_blank" rel="noopener">School of Software</a>, <a href="https://www.tsinghua.edu.cn/en/" target="_blank" rel="noopener">Tsinghua University</a>, advancing <strong>Multimodal Large Language Models</strong> through <strong>Reinforcement Learning</strong>, <strong>Agentic RL</strong>, <strong>Reward Modeling</strong>, and <strong>Visual Generation &amp; World Modeling</strong>&mdash;moving multimodal models beyond passive perception toward <em>active reasoning, tool use, verifiable feedback, and physical-world understanding</em>.
+          I study how <strong>multimodal large language models</strong> learn to check their work.
+          My research on image generation taught me how easily a convincing image can hide a mistake.
+          Now I build <strong>reward models</strong> and use <strong>reinforcement learning</strong>
+          to teach agents to find the evidence they missed.
         </p>
-
-        <dl class="facts rise">
-          <div class="fact">
-            <dt>Education</dt>
-            <dd>Ph.D. Student, <a href="https://www.tsinghua.edu.cn/en/" target="_blank" rel="noopener">Tsinghua University</a><span class="sub">School of Software &middot; Aug. 2025 &ndash; Present</span></dd>
-          </div>
-          <div class="fact">
-            <dt>Labs</dt>
-            <dd>
-              Member of <a href="https://github.com/UniX-AI-Lab" target="_blank" rel="noopener">UniX AI Lab</a> &middot;
-              Contributor to <a href="https://github.com/EvolvingLMMs-Lab" target="_blank" rel="noopener">LMMs-Lab</a> &middot;
-              Collaborator with <a href="https://github.com/TIGER-AI-Lab" target="_blank" rel="noopener">TIGER Lab</a>
-            </dd>
-          </div>
-          <div class="fact">
-            <dt>Contact</dt>
-            <dd>
-              <span class="contact-line"><a href="mailto:wukeming0608@gmail.com">wukeming0608@gmail.com</a><button class="copy-btn" type="button" data-copy="wukeming0608@gmail.com">Copy</button></span>
-              <span class="contact-line"><a href="mailto:wukm25@mails.tsinghua.edu.cn">wukm25@mails.tsinghua.edu.cn</a><button class="copy-btn" type="button" data-copy="wukm25@mails.tsinghua.edu.cn">Copy</button></span>
-              <span class="contact-links">
-                <a href="https://scholar.google.com/citations?user=cOzwZBMAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar&nbsp;&#8599;</a>
-                <a href="https://www.semanticscholar.org/author/Keming-Wu/2383071656" target="_blank" rel="noopener">Semantic Scholar&nbsp;&#8599;</a>
-                <a href="https://github.com/KemingWu" target="_blank" rel="noopener">GitHub&nbsp;&#8599;</a>
-                <a href="https://x.com/Keming_Charles" target="_blank" rel="noopener">X&nbsp;&#8599;</a>
-              </span>
-              <span class="sub">Open to collaborations on MLLM post-training, RL, agentic RL, reward modeling, and world models&mdash;feel free to reach out.</span>
-            </dd>
-          </div>
-        </dl>
-
-        <!-- Numbers are recomputed from the paper list by main.js -->
-        <div class="stats rise">
-          <div class="stat"><span class="stat-num" data-stat="total">22</span><span class="stat-label">Papers</span></div>
-          <div class="stat"><span class="stat-num" data-stat="first">10</span><span class="stat-label">First / Co-First</span></div>
-          <div class="stat"><span class="stat-num" data-stat="neurips">4</span><span class="stat-label">NeurIPS 2026</span></div>
-          <div class="stat"><span class="stat-num" data-stat="y2026">9</span><span class="stat-label">Accepted in 2026</span></div>
+        <div class="contact-line rise">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 7 9-7"/></svg>
+          <a href="mailto:wukeming0608@gmail.com">wukeming0608@gmail.com</a>
+          <button class="copy-btn" type="button" data-copy="wukeming0608@gmail.com">Copy</button>
         </div>
-
-        <a class="scroll-cue rise" href="#research"><span class="cue-line"></span>Scroll, and the world becomes a loop</a>
+        <div class="contact-links rise">
+          <a href="https://scholar.google.com/citations?user=cOzwZBMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar&nbsp;&#8599;</a>
+          <a href="https://www.semanticscholar.org/author/Keming-Wu/2383071656" target="_blank" rel="noopener">Semantic Scholar&nbsp;&#8599;</a>
+          <a href="https://github.com/KemingWu" target="_blank" rel="noopener">GitHub&nbsp;&#8599;</a>
+          <a href="https://x.com/Keming_Charles" target="_blank" rel="noopener">X&nbsp;&#8599;</a>
+        </div>
       </div>
 
-      <div class="slot slot-hero" data-shape="0" tabindex="0" role="img" aria-label="Stars gathering into the initials KMW. Move the cursor through them to scatter the stars; click or press Enter to burst them.">
-        <span class="slot-hint"><span class="hint-hover">move through the stars &middot; click to burst</span><span class="hint-touch">tap to burst</span></span>
+      <div class="slot slot-hero" data-shape="0" role="img" aria-label="KMW monogram">
+        <svg class="orbits" viewBox="0 0 520 440" fill="none" aria-hidden="true">
+          <g stroke="currentColor">
+            <circle cx="260" cy="220" r="198" stroke-dasharray="1 7" stroke-width="1.6" opacity=".32"/>
+            <circle cx="260" cy="220" r="172" opacity=".14"/>
+            <ellipse cx="260" cy="220" rx="262" ry="117" transform="rotate(-22 260 220)" opacity=".32"/>
+            <ellipse cx="260" cy="220" rx="246" ry="114" transform="rotate(24 260 220)" stroke-dasharray="4 6" opacity=".24"/>
+            <path d="M251 48h18m-9-9v18m-9 335h18m-9-9v18" opacity=".45"/>
+          </g>
+          <g transform="translate(401 89)">
+            <circle r="33" fill="#ffb263" opacity=".16"/>
+            <circle r="22" fill="#ffae51"/>
+            <path d="M-21 0a21 21 0 0 0 42 0Z" fill="#f28946"/>
+            <path d="M-34 3h68m-62 5h56m-48 5h38" stroke="white" stroke-width="2"/>
+          </g>
+          <g fill="currentColor">
+            <circle cx="106" cy="297" r="6"/>
+            <circle cx="445" cy="291" r="3"/>
+            <path d="M119 80q0 18 15 18-15 0-15 18 0-18-15-18 15 0 15-18M374 333q0 13 11 13-11 0-11 13 0-13-11-13 11 0 11-13"/>
+          </g>
+          <circle cx="183" cy="374" r="7" fill="#0c9989"/>
+        </svg>
+        <span class="monogram" aria-hidden="true">KMW</span>
+        <span class="slot-hint"><span class="hint-hover">Move or click to scatter</span><span class="hint-touch">Tap to scatter</span></span>
+      </div>
+
+      <div class="stats rise">
+        <a class="stat" href="#papers" data-filter-target="all"><span class="stat-num" data-stat="total">22</span><span class="stat-label">Papers</span></a>
+        <a class="stat" href="#papers" data-filter-target="first"><span class="stat-num" data-stat="first">10</span><span class="stat-label">First / co-first</span></a>
+        <div class="stat"><span class="stat-num" data-stat="neurips">4</span><span class="stat-label">NeurIPS 2026</span></div>
+        <div class="stat"><span class="stat-num" data-stat="y2026">9</span><span class="stat-label">2026 publications</span></div>
+        <a class="scroll-cue" href="#research">My research <span aria-hidden="true">&darr;</span></a>
       </div>
     </section>
 
-    <!-- ===================== Research: the unified loop ===================== -->
-    <section id="research" class="section wrap" data-sky="nebula">
-      <header class="section-head center reveal">
-        <p class="kicker">Research</p>
-        <h2 class="display">One unified <em>loop</em></h2>
-        <p class="section-sub">
-          My work follows a single trajectory: generative models that <strong>simulate</strong> the world, human-aligned rewards that <strong>judge</strong> it, and multimodal RL policies that <strong>act</strong> in it&mdash;each thread feeding the next.
-        </p>
+    <!-- ===================== Research ===================== -->
+    <section id="research" class="section wrap loop-grid" data-sky="nebula">
+      <header class="story-intro">
+        <div class="reveal">
+          <p class="kicker">Research</p>
+          <h2 class="display">From images to <em>agents</em></h2>
+          <p class="section-sub">Imagine a video of an apple falling from a tree. The first frame shows one apple on a branch. The last shows one on the grass. Both look right.</p>
+          <p class="story-turn">But halfway down, for just a few frames, there are <em>two apples.</em></p>
+        </div>
+        <div class="slot slot-loop" data-shape="1" role="img" aria-label="Three strands of research woven into a single knot">
+          <span class="slot-hint">Drag to rotate</span>
+        </div>
       </header>
 
-      <div class="loop-grid">
-        <div class="slot slot-loop" data-shape="1" tabindex="0" role="img" aria-label="Stars forming a three-lobed trefoil knot: one lobe per research thread, joined in a single loop. Drag or use arrow keys to rotate.">
-          <span class="slot-hint">drag to rotate &middot; hover a thread</span>
-        </div>
-
-        <ol class="threads">
-          <li class="thread t-world reveal" data-lobe="0">
-            <div class="thread-head"><span class="thread-num">01</span><span class="thread-verb">Simulate &amp; Represent</span></div>
-            <h3>Visual Generation &amp; World Modeling</h3>
-            <p>Advancing controllable Diffusion Transformers across fine-grained layouts, article-level visual text, and transparent multi-layer synthesis&mdash;and charting the evolution from atomic visual mapping toward agentic world modeling.</p>
-            <p class="thread-papers">Visual Gen in the New Era &middot; HybridLayout &middot; BizGen &middot; PrismLayers</p>
-            <a class="thread-more" href="#papers" data-filter-target="gen">View papers &rarr;</a>
-          </li>
-          <li class="thread t-reward reveal" data-lobe="1">
-            <div class="thread-head"><span class="thread-num">02</span><span class="thread-verb">Judge &amp; Verify</span></div>
-            <h3>Reward Modeling &amp; Agentic Evaluation</h3>
-            <p>RL and post-training are bounded by the fidelity of their rewards and verifiers. I build human-aligned reward models, think-before-scoring video evaluators, world-state reasoning benchmarks, and automated testbeds for deep-research &amp; coding agents.</p>
-            <p class="thread-papers">WorldReasonBench &middot; EditReward &middot; VideoScore2 &middot; ImagenWorld &middot; DeepResearchEval &middot; WideSWE</p>
-            <a class="thread-more" href="#papers" data-filter-target="eval">View papers &rarr;</a>
-          </li>
-          <li class="thread t-rl reveal" data-lobe="2">
-            <div class="thread-head"><span class="thread-num">03</span><span class="thread-verb">Act &amp; Improve</span></div>
-            <h3>Multimodal Post-Training &amp; Agentic RL</h3>
-            <p>Designing open and effective post-training recipes for MLLMs&mdash;spanning SFT-to-RL pre-alignment via on-policy distillation, native and parallel tool calling over long videos, and spatio-temporal cue gating for streaming video understanding.</p>
-            <p class="thread-papers">OpenMMReasoner &middot; LongVT &middot; ParaVT &middot; Beyond SFT-to-RL &middot; StreamOPD &middot; TaskGround</p>
-            <a class="thread-more" href="#papers" data-filter-target="rl">View papers &rarr;</a>
-          </li>
-        </ol>
-      </div>
-
-      <p class="loop-return reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg><span>Policy rollouts feed back as new experience for world modeling&mdash;and the loop begins again.</span></p>
+      <ol class="threads">
+        <li class="thread t-world reveal" data-lobe="0">
+          <svg class="vignette" viewBox="0 0 108 80" aria-hidden="true">
+            <defs>
+              <symbol id="apple" viewBox="0 0 40 44">
+                <path fill="#e65332" d="M20 13C5 5-3 19 5 34c6 12 10 6 15 6s10 6 16-7C43 17 34 6 20 13Z"/>
+                <path fill="#ff9963" d="M7 25c-1-6 3-12 10-10-5 2-8 6-10 10Z"/>
+                <path fill="#12816b" d="M21 10C22 3 27 1 34 2c-2 6-7 9-13 8Z"/>
+                <path d="M20 15Q20 7 16 3" fill="none" stroke="#544235" stroke-width="2.5" stroke-linecap="round"/>
+              </symbol>
+            </defs>
+            <path d="M4 8Q30 24 49 19T103 6" stroke="#795238" stroke-width="3" fill="none"/>
+            <path fill="#13977e" d="M36 18Q21 21 19 34 32 34 36 18M70 14Q83 12 91 23 78 27 70 14"/>
+            <use href="#apple" x="36" y="16" width="43" height="48"/>
+            <path d="M31 25V12h12m26 0h13v13m0 30v13H69m-26 0H31V55" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <div class="thread-head"><span class="thread-num">01</span> Visual generation</div>
+          <h3>Where does the apple belong?</h3>
+          <p>Even the first frame poses a challenge. Ask for an apple on a particular branch and a generator might draw a perfect apple on the wrong one. In <a href="#hybridlayout">HybridLayout</a>, we guide a diffusion model with the layout first, then use text to fill in the details of each region.</p>
+          <a class="thread-more" href="#papers" data-filter-target="gen">Generation &amp; world modeling papers &rarr;</a>
+        </li>
+        <li class="thread t-reward reveal" data-lobe="1">
+          <svg class="vignette" viewBox="0 0 108 80" aria-hidden="true">
+            <path d="M40 6 28 26M60 4l11 19M48 20l-5 9m36-17 6 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 4"/>
+            <use href="#apple" x="10" y="31" width="37" height="41" transform="rotate(-13 29 52)"/>
+            <use href="#apple" x="59" y="24" width="37" height="41" transform="rotate(17 77 44)"/>
+          </svg>
+          <div class="thread-head"><span class="thread-num">02</span> Reward modeling &amp; evaluation</div>
+          <h3>What should we reward?</h3>
+          <p>The apple on the wrong branch is a reminder that visual quality and instruction following are different things. In <a href="#editreward">EditReward</a>, we used over 200,000 human preference pairs to model both. Video adds another challenge: even a correct ending can hide an impossible event. <a href="#worldreasonbench">WorldReasonBench</a> tests whether events make sense as they unfold across 436 scenarios.</p>
+          <a class="thread-more" href="#papers" data-filter-target="eval">Reward &amp; evaluation papers &rarr;</a>
+        </li>
+        <li class="thread t-rl reveal" data-lobe="2">
+          <svg class="vignette" viewBox="0 0 108 80" aria-hidden="true">
+            <g stroke="currentColor" fill="none" stroke-width="1.5">
+              <rect x="3" y="15" width="102" height="48" rx="4"/>
+              <path d="M4 21h100M4 57h100" stroke-dasharray="5 5" stroke-width="3"/>
+              <path d="M33 24v29m41-29v29M68 51l21 21" stroke-width="3"/>
+              <circle cx="54" cy="35" r="25" fill="#f8fffe" stroke-width="3"/>
+            </g>
+            <use href="#apple" x="35" y="25" width="18" height="20"/>
+            <use href="#apple" x="55" y="20" width="18" height="20"/>
+          </svg>
+          <div class="thread-head"><span class="thread-num">03</span> Multimodal reasoning &amp; agentic RL</div>
+          <h3>Which frames are worth a second look?</h3>
+          <p>With <a href="#openmmreasoner">OpenMMReasoner</a>, we shared a recipe for training multimodal models to reason through supervised fine-tuning and RL. But no amount of reasoning over the first and last frames will reveal the second apple. In <a href="#longvt">LongVT</a>, we rewarded agents for both answering correctly and locating the moment to replay in finer detail.</p>
+          <a class="thread-more" href="#papers" data-filter-target="rl">Multimodal reasoning &amp; RL papers &rarr;</a>
+        </li>
+      </ol>
+      <p class="next-question reveal">Where I&rsquo;m headed <em>Can an agent learn when to think longer, when to look again, and where to look next?</em></p>
     </section>
 
     <!-- ===================== News ===================== -->
     <section id="news" class="section wrap narrow" data-sky="indigo">
       <header class="section-head reveal">
-        <p class="kicker">News</p>
         <h2 class="display">Latest <em>news</em></h2>
       </header>
       <ul class="news-list reveal">
         <li class="news-row is-new">
           <span class="news-date">2026.11</span>
-          <span class="news-text"><span class="new-tag">New</span><strong>DeepResearchEval</strong> got accepted by <strong>EACL 2027</strong>!</span>
+          <span class="news-text"><span class="new-tag">New</span><strong>EACL 2027</strong> accepted <strong>DeepResearchEval</strong>, our work on evaluating deep research agents.</span>
         </li>
         <li class="news-row">
           <span class="news-date">2026.09</span>
-          <span class="news-text">Four papers got accepted by <strong>NeurIPS 2026</strong>: <strong>WorldReasonBench</strong> (First Author), <strong>ParaVT</strong>, <strong>Beyond SFT-to-RL</strong>, and <strong>TaskGround</strong>!</span>
+          <span class="news-text"><strong>NeurIPS 2026</strong> accepted four of our papers: <strong>WorldReasonBench</strong> (first author), <strong>ParaVT</strong>, <strong>Beyond SFT-to-RL</strong> and <strong>TaskGround</strong>.</span>
         </li>
         <li class="news-row">
           <span class="news-date">2026.08</span>
@@ -167,43 +204,43 @@
         </li>
         <li class="news-row">
           <span class="news-date">2026.05</span>
-          <span class="news-text"><strong>VideoScore2</strong> got accepted by <strong>TMLR 2026</strong>; released <strong>WorldReasonBench</strong>, <strong>ParaVT</strong>, and our perspective paper <strong>Visual Generation in the New Era</strong>.</span>
+          <span class="news-text"><strong>TMLR</strong> accepted <strong>VideoScore2</strong>. We also released <strong>WorldReasonBench</strong>, <strong>ParaVT</strong> and our perspective paper <strong>Visual Generation in the New Era</strong>.</span>
         </li>
         <li class="news-row">
           <span class="news-date">2026.02</span>
-          <span class="news-text">Two papers got accepted by <strong>CVPR 2026</strong>: <strong>OpenMMReasoner</strong> (Co-First, HF Daily Papers #1) and <strong>LongVT</strong> (HF Daily Papers #2).</span>
+          <span class="news-text"><strong>CVPR 2026</strong> accepted <strong>OpenMMReasoner</strong> (co-first author) and <strong>LongVT</strong>. They ranked #1 and #2 on Hugging Face Daily Papers, respectively.</span>
         </li>
         <li class="news-row">
           <span class="news-date">2026.01</span>
-          <span class="news-text">Two papers got accepted by <strong>ICLR 2026</strong>: <strong>EditReward</strong> (First Author) and <strong>ImagenWorld</strong>; released <strong>DeepResearchEval</strong>.</span>
+          <span class="news-text"><strong>ICLR 2026</strong> accepted <strong>EditReward</strong> (first author) and <strong>ImagenWorld</strong>. We also released <strong>DeepResearchEval</strong>.</span>
         </li>
         <li class="news-row extra">
           <span class="news-date">2025.08</span>
-          <span class="news-text">One paper got accepted by <strong>ACM MM 2025</strong> Brave New Ideas Track (<strong>Oral</strong>).</span>
+          <span class="news-text"><strong>ACM MM 2025</strong> selected our paper on radio-map reconstruction for an <strong>oral presentation</strong> in the Brave New Ideas track.</span>
         </li>
         <li class="news-row extra">
           <span class="news-date">2025.06</span>
-          <span class="news-text"><strong>HybridLayout</strong> (First Author) got accepted by <strong>ICCV 2025</strong>.</span>
+          <span class="news-text"><strong>ICCV 2025</strong> accepted <strong>HybridLayout</strong> (first author).</span>
         </li>
         <li class="news-row extra">
           <span class="news-date">2025.05</span>
-          <span class="news-text">One paper got accepted by <strong>ICML 2025</strong>; released <strong>PrismLayers</strong> (Co-First Author).</span>
+          <span class="news-text"><strong>ICML 2025</strong> accepted our paper on glycan structures. We also released <strong>PrismLayers</strong> (co-first author).</span>
         </li>
         <li class="news-row extra">
           <span class="news-date">2025.02</span>
-          <span class="news-text"><strong>BizGen</strong> got accepted by <strong>CVPR 2025</strong>.</span>
+          <span class="news-text"><strong>CVPR 2025</strong> accepted <strong>BizGen</strong>.</span>
         </li>
         <li class="news-row extra">
           <span class="news-date">2024.10</span>
-          <span class="news-text">One first-author paper got accepted by <strong>IEEE TSMC: Systems</strong> (CCF-B).</span>
+          <span class="news-text"><strong>IEEE TSMC: Systems</strong> (CCF-B) accepted my first-author paper on fractal-based complex belief entropy.</span>
         </li>
         <li class="news-row extra">
           <span class="news-date">2024.07</span>
-          <span class="news-text"><strong>RSC-SNN</strong> (Co-First Author) got accepted by <strong>ACM MM 2024</strong>.</span>
+          <span class="news-text"><strong>ACM MM 2024</strong> accepted <strong>RSC-SNN</strong> (co-first author).</span>
         </li>
         <li class="news-row extra">
           <span class="news-date">2024.01</span>
-          <span class="news-text">One first-author paper got accepted by <strong>Information Sciences</strong> (CCF-B).</span>
+          <span class="news-text"><strong>Information Sciences</strong> (CCF-B) accepted my first-author paper on quantum belief entropy.</span>
         </li>
       </ul>
       <button class="text-btn news-toggle" type="button" aria-expanded="false" data-more="Show 7 earlier updates" data-less="Show less">Show 7 earlier updates</button>
@@ -212,17 +249,16 @@
     <!-- ===================== Papers ===================== -->
     <section id="papers" class="section wrap" data-sky="amber">
       <header class="section-head center reveal">
-        <p class="kicker">Papers</p>
         <h2 class="display">Selected <em>papers</em></h2>
-        <p class="section-sub">Newest first. * Equal contribution. Full list on <a href="https://scholar.google.com/citations?user=cOzwZBMAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
+        <p class="section-sub">* Equal contribution &middot; Full list on <a href="https://scholar.google.com/citations?user=cOzwZBMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar &#8599;</a></p>
       </header>
 
-      <div class="tabs reveal" role="tablist" aria-label="Filter papers">
+      <div class="tabs" role="group" aria-label="Filter papers">
         <button class="tab active" data-filter="all" type="button">All</button>
-        <button class="tab" data-filter="first" type="button">&#10022; First Author</button>
-        <button class="tab" data-filter="rl" type="button">Agentic RL</button>
-        <button class="tab" data-filter="eval" type="button">Reward &amp; Eval</button>
-        <button class="tab" data-filter="gen" type="button">Gen &amp; World Models</button>
+        <button class="tab" data-filter="first" type="button">First / co-first</button>
+        <button class="tab t-world" data-filter="gen" type="button">Generation</button>
+        <button class="tab t-reward" data-filter="eval" type="button">Reward &amp; evaluation</button>
+        <button class="tab t-rl" data-filter="rl" type="button">Reasoning &amp; RL</button>
         <button class="tab" data-filter="earlier" type="button">Earlier</button>
       </div>
 
@@ -250,7 +286,7 @@
       <div class="year-group">
         <div class="year">2026</div>
         <div class="year-papers">
-          <article class="paper t-rl" data-cat="rl" data-first="true">
+          <article id="openmmreasoner" class="paper t-rl" data-cat="rl" data-first="true">
             <div class="paper-main">
               <h3 class="paper-title"><a href="https://arxiv.org/abs/2511.16334" target="_blank" rel="noopener">OpenMMReasoner: Pushing the Frontiers for Multimodal Reasoning with an Open and General Recipe</a></h3>
               <div class="paper-meta"><span class="venue">CVPR 2026</span><span class="role">&#10022; Co-First Author</span><span class="award">HF Daily Papers #1</span></div>
@@ -281,7 +317,7 @@
               </div>
             </div>
           </article>
-          <article class="paper t-reward" data-cat="eval" data-first="true">
+          <article id="worldreasonbench" class="paper t-reward" data-cat="eval" data-first="true">
             <div class="paper-main">
               <h3 class="paper-title"><a href="https://arxiv.org/abs/2605.10434" target="_blank" rel="noopener">WorldReasonBench: Human-Aligned Stress Testing of Video Generators as Future World-State Predictors</a></h3>
               <div class="paper-meta"><span class="venue">NeurIPS 2026</span><span class="role">&#10022; First Author</span></div>
@@ -296,7 +332,7 @@
               </div>
             </div>
           </article>
-          <article class="paper t-reward" data-cat="eval" data-first="true">
+          <article id="editreward" class="paper t-reward" data-cat="eval" data-first="true">
             <div class="paper-main">
               <h3 class="paper-title"><a href="https://arxiv.org/abs/2509.26346" target="_blank" rel="noopener">EditReward: A Human-Aligned Reward Model for Instruction-Guided Image Editing</a></h3>
               <div class="paper-meta"><span class="venue">ICLR 2026</span><span class="role">&#10022; First Author</span></div>
@@ -366,7 +402,7 @@
               </div>
             </div>
           </article>
-          <article class="paper t-rl" data-cat="rl" data-first="false">
+          <article id="longvt" class="paper t-rl" data-cat="rl" data-first="false">
             <div class="paper-main">
               <h3 class="paper-title"><a href="https://arxiv.org/abs/2511.20785" target="_blank" rel="noopener">LongVT: Incentivizing &ldquo;Thinking with Long Videos&rdquo; via Native Tool Calling</a></h3>
               <div class="paper-meta"><span class="venue">CVPR 2026</span><span class="award">HF Daily Papers #2</span></div>
@@ -432,7 +468,7 @@
       <div class="year-group">
         <div class="year">2025</div>
         <div class="year-papers">
-          <article class="paper t-world" data-cat="gen" data-first="true">
+          <article id="hybridlayout" class="paper t-world" data-cat="gen" data-first="true">
             <div class="paper-main">
               <h3 class="paper-title"><a href="https://hybrid-layout-msra.github.io/" target="_blank" rel="noopener">Hybrid Layout Control for Diffusion Transformer: Fewer Annotations, Superior Aesthetics</a></h3>
               <div class="paper-meta"><span class="venue">ICCV 2025</span><span class="role">&#10022; First Author</span></div>
@@ -571,7 +607,8 @@
     <section id="labs" class="section wrap" data-sky="jade">
       <header class="section-head center reveal">
         <p class="kicker">Labs &amp; Open Source</p>
-        <h2 class="display">Where the work <em>happens</em></h2>
+        <h2 class="display">Collaborators &amp; <em>open source</em></h2>
+        <p class="section-sub">Sharing a model is only part of the story. I also contribute to the tools we use to train it and test what it has learned.</p>
       </header>
 
       <div class="labs-grid">
@@ -601,10 +638,10 @@
           <div class="oss-body">
             <div class="oss-title-row">
               <h3>LMMs-Engine</h3>
-              <img class="oss-stars" alt="GitHub repo stars" src="https://img.shields.io/github/stars/EvolvingLMMs-Lab/lmms-engine?style=flat-square&color=1f2a44&labelColor=0b1020" />
+              <img class="oss-stars" loading="lazy" alt="GitHub repo stars" src="https://img.shields.io/github/stars/EvolvingLMMs-Lab/lmms-engine?style=social" />
             </div>
             <span class="lab-role">Core Contributor</span>
-            <p>A simple, unified, and extensible multimodal models training engine&mdash;lean, flexible, and built for scaling large multimodal post-training.</p>
+            <p>A shared training engine for pretraining and fine-tuning large multimodal models.</p>
           </div>
         </a>
         <a class="oss-card reveal" href="https://github.com/EvolvingLMMs-Lab/lmms-eval" target="_blank" rel="noopener">
@@ -612,10 +649,10 @@
           <div class="oss-body">
             <div class="oss-title-row">
               <h3>LMMs-Eval</h3>
-              <img class="oss-stars" alt="GitHub repo stars" src="https://img.shields.io/github/stars/EvolvingLMMs-Lab/lmms-eval?style=flat-square&color=1f2a44&labelColor=0b1020" />
+              <img class="oss-stars" loading="lazy" alt="GitHub repo stars" src="https://img.shields.io/github/stars/EvolvingLMMs-Lab/lmms-eval?style=social" />
             </div>
             <span class="lab-role">Core Contributor</span>
-            <p>A comprehensive evaluation framework for large multimodal models (LMMs), supporting standardized benchmarks across text, image, video, and audio tasks.</p>
+            <p>A framework for comparing multimodal models on text, image, video and audio benchmarks.</p>
           </div>
         </a>
       </div>
@@ -655,35 +692,26 @@
 
     <!-- ===================== Contact / Footer ===================== -->
     <footer id="contact" class="section wrap footer" data-sky="nebula">
-      <div class="slot slot-foot" data-shape="2" tabindex="0" role="img" aria-label="Stars forming a rotating globe, a nod to world modeling. Drag or use arrow keys to rotate.">
-        <span class="slot-hint">drag to rotate</span>
+      <div class="slot slot-foot" data-shape="2" role="img" aria-label="A globe drawn in particles">
+        <span class="slot-hint">Drag to rotate</span>
       </div>
       <div class="footer-cta reveal">
-        <h2 class="display">Let&rsquo;s close the <em>loop</em> together.</h2>
-        <p>Always happy to discuss ideas on MLLM post-training, reinforcement learning, reward modeling, and world models.</p>
-        <a class="big-email" href="mailto:wukeming0608@gmail.com">wukeming0608@gmail.com</a>
+        <h2 class="display">Let&rsquo;s <em>talk</em></h2>
+        <p>Have an example where a model missed something obvious to you? I&rsquo;d love to see it. I&rsquo;m also open to research collaborations.</p>
+        <div class="contact-line"><a href="mailto:wukeming0608@gmail.com">wukeming0608@gmail.com</a><button class="copy-btn" type="button" data-copy="wukeming0608@gmail.com">Copy</button></div>
+        <div class="contact-line"><a href="mailto:wukm25@mails.tsinghua.edu.cn">wukm25@mails.tsinghua.edu.cn</a><button class="copy-btn" type="button" data-copy="wukm25@mails.tsinghua.edu.cn">Copy</button></div>
       </div>
       <div class="clustrmaps-wrap">
-        <script type="text/javascript" id="clustrmaps" src="//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=300&t=tt&d=cKc7Wx7G5hG6Og0yBAYJLS_gR5Sc2FMlfnB9zn0pRhE&co=7897ae&ct=ffffff&cmo=3be39e&cmn=ff5353"></script>
+        <script async id="clustrmaps" src="https://cdn.clustrmaps.com/map_v2.js?cl=ffffff&amp;w=300&amp;t=tt&amp;d=cKc7Wx7G5hG6Og0yBAYJLS_gR5Sc2FMlfnB9zn0pRhE&amp;co=7897ae&amp;ct=ffffff&amp;cmo=3be39e&amp;cmn=ff5353"></script>
       </div>
       <div class="foot-bottom">
-        <span>&copy; 2026 Keming Wu &middot; Last updated Nov 2026</span>
-        <span>The sky takes the color of the section you are reading.</span>
+        <span>&copy; 2026 Keming Wu &middot; Last updated December 2026</span>
+        <a href="#about">Back to top &uarr;</a>
       </div>
     </footer>
 
   </main>
 
-  <!-- Sky controls: current palette + pause -->
-  <div class="sky-ctl" aria-live="polite">
-    <span class="sky-dot" aria-hidden="true"></span>
-    <span class="sky-name">Aurora</span>
-    <button class="sky-pause" type="button" aria-label="Pause the sky animation" aria-pressed="false">
-      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.2" height="12" rx="1"/><rect x="13.8" y="6" width="3.2" height="12" rx="1"/></svg>
-      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-    </button>
-  </div>
-
-  <script src="main.js?v=20261124b"></script>
+  <script src="main.js?v=20261217"></script>
 </body>
 </html>

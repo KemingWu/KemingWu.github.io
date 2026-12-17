@@ -1,4 +1,4 @@
-/* Keming Wu — homepage interactions and the WebGL night sky. */
+/* Keming Wu — homepage interactions and the daylight particle field. */
 (function () {
   'use strict';
 
@@ -10,12 +10,12 @@
 
   /* ================= Palettes: one per section, the sky drifts between them ================= */
   var PALETTES = {
-    aurora: { name: 'Aurora', neb1: '#0b3d4a', neb2: '#24195a', accent: '#7fe3d1', a: '#7fe3d1', b: '#8fb4ff' },
-    nebula: { name: 'Nebula', neb1: '#2a1760', neb2: '#0c3350', accent: '#c3b2ff', a: '#c3b2ff', b: '#7fd6e6' },
-    indigo: { name: 'Indigo', neb1: '#172a6b', neb2: '#3a1b5c', accent: '#a9c8ff', a: '#a9c8ff', b: '#d2b8ff' },
-    amber:  { name: 'Amber',  neb1: '#1b2560', neb2: '#4d2140', accent: '#f6c98b', a: '#f6c98b', b: '#a9c8ff' },
-    jade:   { name: 'Jade',   neb1: '#0c4036', neb2: '#1a2763', accent: '#8fe6c4', a: '#8fe6c4', b: '#b9a2ff' },
-    rose:   { name: 'Rose',   neb1: '#3a1a5a', neb2: '#5a2140', accent: '#f6b6c8', a: '#f6b6c8', b: '#c3b2ff' }
+    aurora: { name: 'Daybreak', neb1: '#fff0da', neb2: '#cee5ff', accent: '#214fac' },
+    nebula: { name: 'Sky',      neb1: '#e0f5fa', neb2: '#e0eaff', accent: '#234eaa' },
+    indigo: { name: 'Iris',     neb1: '#e7f4ff', neb2: '#eeeaff', accent: '#52449d' },
+    amber:  { name: 'Sunlight', neb1: '#fff6e7', neb2: '#edf5ff', accent: '#2453ab' },
+    jade:   { name: 'Jade',     neb1: '#e4f8ed', neb2: '#dbf2fa', accent: '#00695e' },
+    rose:   { name: 'Peach',    neb1: '#fff4e9', neb2: '#ffede9', accent: '#9c4127' }
   };
 
   function hexRgb(h) {
@@ -23,9 +23,9 @@
     return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255];
   }
 
-  var skyState = { a: hexRgb(PALETTES.aurora.a), b: hexRgb(PALETTES.aurora.b), target: PALETTES.aurora, hi: -1 };
+  var highlightedLobe = -1;
   var skyName = $('.sky-name');
-  var currentPalette = 'aurora';
+  var currentPalette;
 
   function setPalette(key) {
     if (key === currentPalette || !PALETTES[key]) return;
@@ -35,7 +35,6 @@
     root.style.setProperty('--neb2', p.neb2);
     root.style.setProperty('--accent', p.accent);
     if (skyName) skyName.textContent = p.name;
-    skyState.target = p;
   }
 
   /* ================= Papers: filter tabs, counts, hero stats ================= */
@@ -52,29 +51,48 @@
     var sup = document.createElement('sup');
     sup.textContent = papers.filter(function (p) { return matches(p, f); }).length;
     tab.appendChild(sup);
+    tab.setAttribute('aria-pressed', f === 'all');
     tab.addEventListener('click', function () { applyFilter(f); });
   });
 
   function applyFilter(f) {
-    tabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-filter') === f); });
+    tabs.forEach(function (t) {
+      var active = t.getAttribute('data-filter') === f;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-pressed', active);
+    });
     var shown = 0;
     papers.forEach(function (p) {
       var show = matches(p, f);
+      var entering = show && !reduce && p.classList.contains('hidden');
       p.classList.toggle('hidden', !show);
-      p.classList.remove('pop');
-      if (show && !reduce) {
-        void p.offsetWidth; // restart the animation
-        p.style.animationDelay = Math.min(shown++, 10) * 45 + 'ms';
-        p.classList.add('pop');
-      }
+      p.classList.toggle('pop', entering);
+      if (entering) p.style.animationDelay = Math.min(shown++, 6) * 35 + 'ms';
     });
     yearGroups.forEach(function (g) {
       g.classList.toggle('hidden', !$('.paper:not(.hidden)', g));
     });
+    onScroll();
   }
 
   $$('[data-filter-target]').forEach(function (el) {
     el.addEventListener('click', function () { applyFilter(el.getAttribute('data-filter-target')); });
+  });
+
+  // A link in the story can point to a paper hidden by an earlier filter.
+  function revealPaper(hash) {
+    var paper = document.getElementById(hash.slice(1));
+    if (paper && paper.matches('.paper.hidden')) {
+      applyFilter('all');
+      return paper;
+    }
+  }
+  $$('.thread p a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function () { revealPaper(link.hash); });
+  });
+  window.addEventListener('hashchange', function () {
+    var paper = revealPaper(window.location.hash);
+    if (paper) paper.scrollIntoView();
   });
 
   var stats = {
@@ -86,18 +104,6 @@
   var statEls = $$('.stat-num[data-stat]');
   statEls.forEach(function (el) { el.textContent = stats[el.getAttribute('data-stat')]; });
 
-  function countUp(el) {
-    var target = stats[el.getAttribute('data-stat')];
-    var t0 = null;
-    (function step(ts) {
-      if (t0 === null) t0 = ts;
-      var k = Math.min((ts - t0) / 1400, 1);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(step);
-    })(performance.now());
-  }
-  if (!reduce) setTimeout(function () { statEls.forEach(countUp); }, 700);
-
   /* ================= News toggle ================= */
   var newsList = $('.news-list');
   var newsBtn = $('.news-toggle');
@@ -107,27 +113,34 @@
       var open = newsList.classList.toggle('expanded');
       newsBtn.setAttribute('aria-expanded', open);
       newsBtn.textContent = newsBtn.getAttribute(open ? 'data-less' : 'data-more');
+      onScroll();
     });
   }
 
   /* ================= Copy email ================= */
   $$('.copy-btn').forEach(function (btn) {
+    if (!navigator.clipboard) { btn.hidden = true; return; }
+    btn.setAttribute('aria-live', 'polite');
     btn.addEventListener('click', function () {
       var text = btn.getAttribute('data-copy');
-      var done = function () {
-        btn.textContent = 'Copied';
-        btn.classList.add('done');
+      var done = function (ok) {
+        btn.textContent = ok ? 'Copied' : 'Copy failed';
+        btn.classList.toggle('done', ok);
         setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600);
       };
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
     });
   });
 
   /* ================= Research threads light up their lobe of the loop ================= */
   $$('.thread').forEach(function (th) {
     var lobe = +th.getAttribute('data-lobe');
-    th.addEventListener('mouseenter', function () { skyState.hi = lobe; th.classList.add('on'); });
-    th.addEventListener('mouseleave', function () { skyState.hi = -1; th.classList.remove('on'); });
+    function highlight() { highlightedLobe = lobe; }
+    function reset() { highlightedLobe = -1; }
+    th.addEventListener('mouseenter', highlight);
+    th.addEventListener('mouseleave', reset);
+    th.addEventListener('focusin', highlight);
+    th.addEventListener('focusout', reset);
   });
 
   /* ================= Nav, scroll spy, palette by section ================= */
@@ -147,7 +160,12 @@
 
     var cur = -1;
     navTargets.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top <= vh * 0.4) cur = i; });
-    navLinks.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
+    if (max > 0 && y >= max - 2) cur = navLinks.length - 1;
+    navLinks.forEach(function (a, i) {
+      a.classList.toggle('active', i === cur);
+      if (i === cur) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
 
     for (var i = skySections.length - 1; i >= 0; i--) {
       if (skySections[i].getBoundingClientRect().top <= vh * 0.5) { setPalette(skySections[i].getAttribute('data-sky')); break; }
@@ -187,12 +205,17 @@
     });
   }
 
-  try { initSky(); } catch (err) { root.classList.add('no-gl'); }
+  if (!reduce) {
+    try { initSky(); } catch (err) {
+      root.classList.remove('has-sky');
+      console.warn('Using the static monogram:', err);
+    }
+  }
 
   function initSky() {
     var canvas = document.getElementById('sky');
     var gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
-    if (!gl) { root.classList.add('no-gl'); return; }
+    if (!gl) return;
 
     var TAU = Math.PI * 2;
     var small = Math.min(window.innerWidth, window.innerHeight) < 720;
@@ -207,7 +230,7 @@
       out[i * 4 + 3] = idx + Math.min(Math.max(lum, 0), 0.999);
     }
 
-    // 0: a globe with a graticule and an orbit ring (world modeling)
+    // 2: a globe with a graticule and an orbit ring (world modeling)
     function globe() {
       var out = new Float32Array(N * 4), R = 0.78;
       for (var i = 0; i < NF; i++) {
@@ -317,10 +340,12 @@
       '  float y = fract(aScat.y - uScroll * (0.06 + 0.3 * d) / uRes.y);',      // parallax drift with scroll
       '  vec2 sky = vec2(aScat.x * uRes.x, y * (uRes.y + 60.0) - 30.0);',
       '  sky += vec2(sin(uTime * .05 + aSeed.x * 40.), cos(uTime * .04 + aSeed.y * 40.)) * 7.0 * d;',
-      '  vec3 w = clamp(uW * 1.7 - aSeed.z * 0.7, 0.0, 1.0) * aSeed.w;',         // staggered gathering
+      // When two slots are visible, assign each point to one of them, never the space between them.
+      '  float pick = aSeed.y * (uW.x + uW.y + uW.z);',
+      '  vec3 slot = pick < uW.x ? vec3(uW.x, 0., 0.) : (pick < uW.x + uW.y ? vec3(0., uW.y, 0.) : vec3(0., 0., uW.z));',
+      '  vec3 w = clamp(slot * 1.7 - aSeed.z * 0.7, 0.0, 1.0) * aSeed.w;',
       '  w = w * w * (3.0 - 2.0 * w);',
       '  float tot = w.x + w.y + w.z;',
-      '  if (tot > 1.0) { w /= tot; tot = 1.0; }',
       '  float inv = 1.0 / max(tot, 1e-4);',
       // KMW never sits still: each star circles its home, a wave ripples through the word in depth
       '  vec3 s0 = aS0.xyz + vec3(aOff, 0.0);',
@@ -334,9 +359,9 @@
       '  vec2 pos = mix(sky, fig, tot) + vec2(-dir.y, dir.x) * 0.25 * sin(3.14159 * tot) * (aSeed.x - .5);', // curved flight
       '  float tw = 0.7 + 0.3 * sin(uTime * (0.7 + aSeed.y * 2.3) + aSeed.x * 60.0);',
       '  float big = step(0.986, aSeed.x);',
-      '  vec3 skyCol = mix(mix(uColA, uColB, aSeed.y), vec3(1.0), 0.45 + 0.4 * aSeed.x);',
-      '  float skySize = (1.0 + 2.1 * d * d) * (1.0 + big * 2.4);',
-      '  float skyA = (0.22 + 0.6 * d) * tw;',
+      '  vec3 skyCol = mix(uColA, uColB, aSeed.y);',
+      '  float skySize = (1.0 + 1.8 * d * d) * (1.0 + big);',
+      '  float skyA = (0.025 + 0.13 * d + 0.10 * big) * tw;',
       // the loop carries a light pulse around its curve
       '  float pulse = pow(0.5 + 0.5 * cos(6.28318 * (aS1.w / 3.0 * 2.0 - uTime * 0.09)), 12.0);',
       '  float kick = min(length(aOff) * 5.0, 1.0);',                         // stars pushed by the cursor flare up
@@ -346,12 +371,12 @@
       '  float lum = (l0 * w.x + l1 * w.y * hi + l2 * w.z) * inv;',
       '  vec3 fc = (thread(floor(aS0.w)) * w.x + thread(floor(aS1.w)) * w.y + thread(floor(aS2.w)) * w.z) * inv;',
       '  float z = (p0.z * w.x + p1.z * w.y + p2.z * w.z) * inv;',
-      '  vec3 figCol = mix(fc, vec3(1.0), 0.08 + 0.3 * min(lum, 1.0) + 0.25 * kick * w.x * inv);',
-      '  float figSize = (1.5 + 1.8 * lum) * (1.0 + 0.4 * z) * (1.0 + big * 1.4);',
-      '  float figA = (0.4 + 0.6 * min(lum, 1.4)) * (0.7 + 0.3 * z) * (0.85 + 0.15 * tw);',
+      '  vec3 figCol = fc * (1.06 - 0.20 * min(lum, 1.0));',
+      '  float figSize = (1.5 + 1.9 * lum) * (1.0 + 0.4 * z) * (1.0 + big);',
+      '  float figA = (0.32 + 0.68 * min(lum, 1.0)) * (0.91 + 0.25 * z) * (0.9 + 0.1 * tw);',
       '  vCol = mix(skyCol, figCol, tot);',
-      '  vA = mix(skyA, figA, tot);',
-      '  gl_PointSize = mix(skySize, figSize, tot) * 2.6 * uDpr;',
+      '  vA = mix(skyA, figA, tot * tot * tot);',
+      '  gl_PointSize = mix(skySize, figSize, tot) * 2.3 * uDpr;',
       '  gl_Position = vec4(pos.x / uRes.x * 2.0 - 1.0, 1.0 - pos.y / uRes.y * 2.0, 0.0, 1.0);',
       '}'
     ].join('\n');
@@ -362,7 +387,7 @@
       'void main() {',
       '  vec2 q = gl_PointCoord * 2.0 - 1.0; float r2 = dot(q, q);',
       '  if (r2 > 1.0) discard;',
-      '  float a = (exp(-r2 * 16.0) + exp(-r2 * 4.0) * 0.28) * vA;',   // bright core + soft halo
+      '  float a = min(1.0, (exp(-r2 * 10.0) + exp(-r2 * 4.0) * 0.18) * vA);',
       '  gl_FragColor = vec4(vCol * a, a);',
       '}'
     ].join('\n');
@@ -421,12 +446,14 @@
     ['uRes', 'uDpr', 'uTime', 'uScroll', 'uHi', 'uW', 'uC0', 'uC1', 'uC2', 'uColA', 'uColB',
      'uT0', 'uT1', 'uT2', 'uR0', 'uR1', 'uR2'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 
-    gl.uniform3fv(U.uT0, hexRgb('#5fe0c8'));
-    gl.uniform3fv(U.uT1, hexRgb('#b9a2ff'));
-    gl.uniform3fv(U.uT2, hexRgb('#7fb0ff'));
+    gl.uniform3fv(U.uColA, hexRgb('#3261ac'));
+    gl.uniform3fv(U.uColB, hexRgb('#127e87'));
+    gl.uniform3fv(U.uT0, hexRgb('#225ce0'));
+    gl.uniform3fv(U.uT1, hexRgb('#f06432'));
+    gl.uniform3fv(U.uT2, hexRgb('#009880'));
     gl.disable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE);   // additive light
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);  // premultiplied ink on a light background
 
     /* --- slots: where each figure lives on the page --- */
     var CONF = [
@@ -436,9 +463,7 @@
     ];
     var slots = [0, 1, 2].map(function (k) {
       var el = $('.slot[data-shape="' + k + '"]');
-      var s = { el: el, conf: CONF[k], w: 0, yaw: 0, pitch: 0, vel: 0, drag: null, cx: -9999, cy: -9999, rad: 0, formedCss: -1 };
-      if (el) (k === 0 ? bindScatter : bindDrag)(s);
-      return s;
+      return { el: el, conf: CONF[k], w: 0, yaw: 0, pitch: 0, vel: 0, drag: null, cx: -9999, cy: -9999, rad: 0 };
     });
 
     // The cursor (or a finger) pushes KMW stars aside; a click or tap bursts them outward
@@ -465,7 +490,7 @@
 
     var settled = true;
     function stepScatter(s, dt) {
-      if (reduce || s.w < 0.02 || s.rad <= 0) return;
+      if (s.w < 0.02 || s.rad <= 0) return;
       var R = 0.3, R2 = R * R;
       var mx = 1e9, my = 1e9, mvx = 0, mvy = 0;
       if (mouse) {
@@ -560,44 +585,35 @@
     window.addEventListener('resize', resize);
     resize();
 
-    var time = 0, last = performance.now();
+    var time = 0, last = performance.now(), firstFrame = true;
     function frame(now) {
+      if (!root.classList.contains('has-sky')) return;
       var dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      var moving = !paused && !reduce;
+      var moving = !paused;
       if (moving) time += dt;
 
-      var ease = reduce ? 1 : 1 - Math.exp(-dt * 2.2);
+      var ease = firstFrame || paused ? 1 : 1 - Math.exp(-dt * 5);
       slots.forEach(function (s) {
         if (!s.el) return;
         var r = s.el.getBoundingClientRect();
         var target = 0;
-        if (r.width > 0) {
+        if (r.width > 0 && r.height > 0) {
           var cy = r.top + r.height / 2;
-          var dist = Math.abs(cy - H / 2) / (H * 0.5 + r.height * 0.35);
-          target = Math.max(0, Math.min(1, (1 - dist) * 1.8));
+          target = Math.max(0, Math.min(1, Math.min(cy, H - cy) / (r.height * 0.35)));
           s.cx = r.left + r.width / 2;
           s.cy = cy;
           s.rad = Math.min(r.width, r.height) * s.conf.scale;
         }
         s.w += (target - s.w) * ease;
-        if (Math.abs(s.w - s.formedCss) > 0.02) {
-          s.formedCss = s.w;
-          s.el.style.setProperty('--formed', s.w.toFixed(2));
-        }
+        if (s.w < 0.001) s.w = 0;
         if (!s.drag) {
           s.vel *= Math.exp(-dt * 1.6);
-          s.yaw += s.vel * dt;
+          if (moving) s.yaw += s.vel * dt;
           if (moving && s.conf.spin) s.yaw += s.conf.spin * dt;
         }
       });
-
-      // palette drift
-      var ta = hexRgb(skyState.target.a), tb = hexRgb(skyState.target.b), k = reduce ? 1 : 1 - Math.exp(-dt * 1.2);
-      for (var c = 0; c < 3; c++) {
-        skyState.a[c] += (ta[c] - skyState.a[c]) * k;
-        skyState.b[c] += (tb[c] - skyState.b[c]) * k;
-      }
+      firstFrame = false;
 
       var hero = slots[0];
       if (moving && hero.w > 0.6 && !burst && time > nextRipple) {
@@ -614,7 +630,7 @@
       gl.uniform1f(U.uDpr, dpr);
       gl.uniform1f(U.uTime, time);
       gl.uniform1f(U.uScroll, window.scrollY);
-      gl.uniform1f(U.uHi, skyState.hi);
+      gl.uniform1f(U.uHi, highlightedLobe);
       gl.uniform3f(U.uW, g.w, l.w, m.w);
       gl.uniform3f(U.uC0, g.cx, g.cy, g.rad);
       gl.uniform3f(U.uC1, l.cx, l.cy, l.rad);
@@ -623,14 +639,29 @@
       gl.uniformMatrix3fv(U.uR1, false, rot(l.yaw + Math.sin(time * 0.23) * l.conf.wobble,
         l.conf.tilt + l.pitch + Math.sin(time * 0.17) * l.conf.wobble * 0.6, time * l.conf.roll));
       gl.uniformMatrix3fv(U.uR2, false, rot(m.yaw, m.conf.tilt + m.pitch));
-      gl.uniform3fv(U.uColA, skyState.a);
-      gl.uniform3fv(U.uColB, skyState.b);
-
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.POINTS, 0, N);
       requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+    root.classList.add('has-sky');
+    frame(last);
+    slots.forEach(function (s, i) {
+      if (!s.el) return;
+      s.el.tabIndex = 0;
+      s.el.setAttribute('aria-description', i === 0 ? 'Click or press Enter to scatter the letters.' : 'Drag or use the arrow keys to rotate.');
+      (i === 0 ? bindScatter : bindDrag)(s);
+    });
+    canvas.addEventListener('webglcontextlost', function () {
+      root.classList.remove('has-sky');
+      window.removeEventListener('resize', resize);
+      slots.forEach(function (s) {
+        if (!s.el) return;
+        s.el.removeAttribute('tabindex');
+        s.el.removeAttribute('aria-description');
+      });
+      onScroll();
+    });
+    onScroll();
   }
 })();
