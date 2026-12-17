@@ -8,11 +8,11 @@
   <meta name="google-site-verification" content="yy_3iiS_X6pJdegdwitJMrH0LRLHXwpjrV9RKLXxKjg" />
   <meta name="theme-color" content="#fbfcff" />
   <meta property="og:title" content="Keming Wu | Tsinghua University" />
-  <meta property="og:description" content="When should a model look again? My research on visual generation, reward modeling and agentic reinforcement learning." />
+  <meta property="og:description" content="From image generation to multimodal agents. I used to tell models where to draw. Now I study how they learn where to look." />
   <link rel="icon" href="files/icon/orbit.svg" type="image/svg+xml" />
   <link rel="preload" href="files/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="files/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="jemdoc.css?v=20261217" type="text/css" />
+  <link rel="stylesheet" href="jemdoc.css?v=20261217b" type="text/css" />
   <title>Keming Wu | Tsinghua University</title>
   <script>
     (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
@@ -63,13 +63,11 @@
             <p>Ph.D. student at <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a></p>
           </div>
         </header>
-        <p class="tagline rise">When should a model <em>look again?</em></p>
-        <p class="lede rise">
-          I study how <strong>multimodal large language models</strong> learn to check their work.
-          My research on image generation taught me how easily a convincing image can hide a mistake.
-          Now I build <strong>reward models</strong> and use <strong>reinforcement learning</strong>
-          to teach agents to find the evidence they missed.
-        </p>
+        <h2 class="tagline rise">From image generation to <em>multimodal agents</em></h2>
+        <div class="lede rise">
+          <p>In my early work, I could draw a box and tell an image generator, &ldquo;Put the car here.&rdquo; These days I might ask, &ldquo;What color were the two cars in that video?&rdquo; This time, I don&rsquo;t tell the model where to look.</p>
+          <p>I use <strong>reinforcement learning</strong> to train <strong>multimodal large language models</strong> to decide which few seconds of a long video are worth another look.</p>
+        </div>
         <div class="contact-line rise">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 7 9-7"/></svg>
           <a href="mailto:wukeming0608@gmail.com">wukeming0608@gmail.com</a>
@@ -114,7 +112,7 @@
         <a class="stat" href="#papers" data-filter-target="first"><span class="stat-num" data-stat="first">10</span><span class="stat-label">First / co-first</span></a>
         <div class="stat"><span class="stat-num" data-stat="neurips">4</span><span class="stat-label">NeurIPS 2026</span></div>
         <div class="stat"><span class="stat-num" data-stat="y2026">9</span><span class="stat-label">2026 publications</span></div>
-        <a class="scroll-cue" href="#research">My research <span aria-hidden="true">&darr;</span></a>
+        <a class="scroll-cue" href="#research">How I got here <span aria-hidden="true">&darr;</span></a>
       </div>
     </section>
 
@@ -123,9 +121,14 @@
       <header class="story-intro">
         <div class="reveal">
           <p class="kicker">Research</p>
-          <h2 class="display">From images to <em>agents</em></h2>
-          <p class="section-sub">Imagine a video of an apple falling from a tree. The first frame shows one apple on a branch. The last shows one on the grass. Both look right.</p>
-          <p class="story-turn">But halfway down, for just a few frames, there are <em>two apples.</em></p>
+          <h2 class="display">When should a model <em>look again?</em></h2>
+          <p class="section-sub">In 2024, I worked on ways to <a href="#uncertainty">measure uncertainty</a>. Today I&rsquo;m interested in what a model can do about it.</p>
+          <nav class="chapters" aria-label="Research chapters">
+            <a class="t-world" data-lobe="0" href="#generation">01 &nbsp;Generation</a>
+            <a class="t-reward" data-lobe="1" href="#rewards">02 &nbsp;Rewards</a>
+            <a class="t-rl" data-lobe="2" href="#agents">03 &nbsp;Agentic RL</a>
+            <a href="#streaming">Open question &darr;</a>
+          </nav>
         </div>
         <div class="slot slot-loop" data-shape="1" role="img" aria-label="Three strands of research woven into a single knot">
           <span class="slot-hint">Drag to rotate</span>
@@ -133,7 +136,27 @@
       </header>
 
       <ol class="threads">
-        <li class="thread t-world reveal" data-lobe="0">
+        <li id="generation" class="thread t-world reveal" data-lobe="0">
+          <svg class="vignette" viewBox="0 0 108 80" aria-hidden="true">
+            <defs>
+              <symbol id="car" viewBox="0 0 80 42">
+                <path d="M4 32v-9q0-4 5-5l10-2 10-12h24l11 13 9 2q4 1 4 6v7Z" stroke="#173864" stroke-width="2" fill="currentColor" stroke-linejoin="round"/>
+                <path d="M24 16l8-9h8v9Zm19 0V7h8l8 9Z" fill="#99c9f1"/>
+                <g fill="#173864"><circle cx="19" cy="32" r="7"/><circle cx="62" cy="32" r="7"/></g>
+                <g fill="white"><circle cx="19" cy="32" r="3"/><circle cx="62" cy="32" r="3"/></g>
+              </symbol>
+            </defs>
+            <rect x="10" y="15" width="88" height="50" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="4 3"/>
+            <use href="#car" x="14" y="19" width="80" height="42" color="white"/>
+            <path d="M7 12h6v6H7zm88 50h6v6h-6z" fill="currentColor"/>
+          </svg>
+          <div class="thread-head"><span class="thread-num">01</span> Visual generation</div>
+          <h3>Who decides where the car goes?</h3>
+          <p>When I want two cars side by side, it&rsquo;s easier to sketch two boxes than to describe their positions in words. In <a href="#hybridlayout">HybridLayout</a>, we taught a diffusion model to follow unlabeled boxes first. We needed far fewer examples with a written description for every box.</p>
+          <p>Now suppose I ask an image editor to repaint just one car. It does, beautifully. It also repaints the house behind it. How much credit should it get?</p>
+          <a class="thread-more" href="#papers" data-filter-target="gen">Generation &amp; world modeling papers &rarr;</a>
+        </li>
+        <li id="rewards" class="thread t-reward reveal" data-lobe="1">
           <svg class="vignette" viewBox="0 0 108 80" aria-hidden="true">
             <defs>
               <symbol id="apple" viewBox="0 0 40 44">
@@ -143,28 +166,17 @@
                 <path d="M20 15Q20 7 16 3" fill="none" stroke="#544235" stroke-width="2.5" stroke-linecap="round"/>
               </symbol>
             </defs>
-            <path d="M4 8Q30 24 49 19T103 6" stroke="#795238" stroke-width="3" fill="none"/>
-            <path fill="#13977e" d="M36 18Q21 21 19 34 32 34 36 18M70 14Q83 12 91 23 78 27 70 14"/>
-            <use href="#apple" x="36" y="16" width="43" height="48"/>
-            <path d="M31 25V12h12m26 0h13v13m0 30v13H69m-26 0H31V55" fill="none" stroke="currentColor" stroke-width="2"/>
-          </svg>
-          <div class="thread-head"><span class="thread-num">01</span> Visual generation</div>
-          <h3>Where does the apple belong?</h3>
-          <p>Even the first frame poses a challenge. Ask for an apple on a particular branch and a generator might draw a perfect apple on the wrong one. In <a href="#hybridlayout">HybridLayout</a>, we guide a diffusion model with the layout first, then use text to fill in the details of each region.</p>
-          <a class="thread-more" href="#papers" data-filter-target="gen">Generation &amp; world modeling papers &rarr;</a>
-        </li>
-        <li class="thread t-reward reveal" data-lobe="1">
-          <svg class="vignette" viewBox="0 0 108 80" aria-hidden="true">
             <path d="M40 6 28 26M60 4l11 19M48 20l-5 9m36-17 6 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 4"/>
             <use href="#apple" x="10" y="31" width="37" height="41" transform="rotate(-13 29 52)"/>
             <use href="#apple" x="59" y="24" width="37" height="41" transform="rotate(17 77 44)"/>
           </svg>
           <div class="thread-head"><span class="thread-num">02</span> Reward modeling &amp; evaluation</div>
-          <h3>What should we reward?</h3>
-          <p>The apple on the wrong branch is a reminder that visual quality and instruction following are different things. In <a href="#editreward">EditReward</a>, we used over 200,000 human preference pairs to model both. Video adds another challenge: even a correct ending can hide an impossible event. <a href="#worldreasonbench">WorldReasonBench</a> tests whether events make sense as they unfold across 436 scenarios.</p>
+          <h3>A good picture can be a bad edit</h3>
+          <p>For <a href="#editreward">EditReward</a>, we asked people to judge visual quality and instruction following separately. We trained a reward model on over 200,000 preference pairs and used it to select 20,000 edits. The same editor scored higher on GEdit-Bench when trained on that subset than on all 46,000 edits.</p>
+          <p>In video, even a perfect ending can be misleading. Imagine a clip that starts with one apple on a branch and ends with one on the grass. Only the middle frames reveal that the apple briefly split in two. We built <a href="#worldreasonbench">WorldReasonBench</a> to check how events unfold across 436 scenarios.</p>
           <a class="thread-more" href="#papers" data-filter-target="eval">Reward &amp; evaluation papers &rarr;</a>
         </li>
-        <li class="thread t-rl reveal" data-lobe="2">
+        <li id="agents" class="thread t-rl reveal" data-lobe="2">
           <svg class="vignette" viewBox="0 0 108 80" aria-hidden="true">
             <g stroke="currentColor" fill="none" stroke-width="1.5">
               <rect x="3" y="15" width="102" height="48" rx="4"/>
@@ -172,16 +184,35 @@
               <path d="M33 24v29m41-29v29M68 51l21 21" stroke-width="3"/>
               <circle cx="54" cy="35" r="25" fill="#f8fffe" stroke-width="3"/>
             </g>
-            <use href="#apple" x="35" y="25" width="18" height="20"/>
-            <use href="#apple" x="55" y="20" width="18" height="20"/>
+            <use href="#car" x="34" y="20" width="30" height="16" color="white"/>
+            <use href="#car" x="43" y="35" width="30" height="16" color="#ffc348"/>
           </svg>
           <div class="thread-head"><span class="thread-num">03</span> Multimodal reasoning &amp; agentic RL</div>
-          <h3>Which frames are worth a second look?</h3>
-          <p>With <a href="#openmmreasoner">OpenMMReasoner</a>, we shared a recipe for training multimodal models to reason through supervised fine-tuning and RL. But no amount of reasoning over the first and last frames will reveal the second apple. In <a href="#longvt">LongVT</a>, we rewarded agents for both answering correctly and locating the moment to replay in finer detail.</p>
+          <h3>Handing the replay button to the model</h3>
+          <p>In <a href="#openmmreasoner">OpenMMReasoner</a>, we shared how we train multimodal models to reason using supervised fine-tuning and RL. But what if the model never saw the frame that mattered?</p>
+          <p>In <a href="#longvt">LongVT</a>, we let the agent choose a clip to replay in finer detail. We rewarded it for locating the right moment as well as for getting the answer right.</p>
+          <figure class="replay">
+            <figcaption>What color were the two cars? <small>LongVT &middot; Fig. 10</small></figcaption>
+            <dl>
+              <div><dt>Baseline</dt><dd>Black and yellow.</dd></div>
+              <div><dt>01:30&ndash;02:00</dt><dd>LongVT checks the first clip. No cars.</dd></div>
+              <div><dt>02:54&ndash;03:10</dt><dd>It tries again. <strong>White and yellow.</strong></dd></div>
+            </dl>
+          </figure>
+          <p>What interests me here is the first clip. The agent found no cars, so it changed where it looked. When several moments look promising, <a href="#paravt">ParaVT</a> lets the agent check them in parallel.</p>
           <a class="thread-more" href="#papers" data-filter-target="rl">Multimodal reasoning &amp; RL papers &rarr;</a>
         </li>
       </ol>
-      <p class="next-question reveal">Where I&rsquo;m headed <em>Can an agent learn when to think longer, when to look again, and where to look next?</em></p>
+      <section id="streaming" class="next-question t-rl reveal">
+        <header>
+          <p class="kicker">Open question &middot; Streaming video</p>
+          <h3>What should an agent remember <em>before it knows the question?</em></h3>
+        </header>
+        <div>
+          <p>So far, we&rsquo;ve had the luxury of a replay button. In <a href="#streamopd">StreamOPD</a>, we gave the model just the four most recent frames of a live stream. With on-policy distillation, we raised its accuracy on StreamingBench from 77.9% to 83.9% without giving it any more frames.</p>
+          <p>Suppose I ask about the cars a minute after they&rsquo;ve driven past. Those four frames won&rsquo;t help. How could the agent have known to save the moment the cars went by?</p>
+        </div>
+      </section>
     </section>
 
     <!-- ===================== News ===================== -->
@@ -250,7 +281,7 @@
     <section id="papers" class="section wrap" data-sky="amber">
       <header class="section-head center reveal">
         <h2 class="display">Selected <em>papers</em></h2>
-        <p class="section-sub">* Equal contribution &middot; Full list on <a href="https://scholar.google.com/citations?user=cOzwZBMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar &#8599;</a></p>
+        <p class="section-sub">* Equal contribution &middot; &uarr; Back to the research chapter &middot; Full list on <a href="https://scholar.google.com/citations?user=cOzwZBMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar &#8599;</a></p>
       </header>
 
       <div class="tabs" role="group" aria-label="Filter papers">
@@ -293,7 +324,7 @@
               <p class="paper-authors">Kaichen Zhang*, <span class="me">Keming Wu*</span>, Zuhao Yang, Bo Li, Kairui Hu, Bin Wang, Ziwei Liu, Xingxuan Li, Lidong Bing</p>
             </div>
             <div class="paper-side">
-              <span class="thread-tag">Agentic RL</span>
+              <a class="thread-tag" href="#agents">03 &middot; Multimodal reasoning &uarr;</a>
               <div class="paper-links">
               <a href="https://arxiv.org/abs/2511.16334" target="_blank" rel="noopener">PDF</a>
               <a href="https://evolvinglmms-lab.github.io/OpenMMReasoner/" target="_blank" rel="noopener">Page</a>
@@ -302,14 +333,14 @@
               </div>
             </div>
           </article>
-          <article class="paper t-rl" data-cat="rl" data-first="true">
+          <article id="streamopd" class="paper t-rl" data-cat="rl" data-first="true">
             <div class="paper-main">
               <h3 class="paper-title"><a href="https://arxiv.org/abs/2608.16320" target="_blank" rel="noopener">StreamOPD: A Post-Training Recipe with Spatio-Temporal Cue Gating for Streaming Video Understanding</a></h3>
               <div class="paper-meta"><span class="venue pre">Under Review</span><span class="role">&#10022; First Author</span></div>
               <p class="paper-authors"><span class="me">Keming Wu</span>, Baoyi Wang, Kaichen Zhang, Xiang An, Zuhao Yang, Sudong Wang, Haowei Zhu, Tingxuan Huang, Hongcheng Gao, Bin Wang</p>
             </div>
             <div class="paper-side">
-              <span class="thread-tag">Agentic RL</span>
+              <a class="thread-tag" href="#streaming">Streaming video &uarr;</a>
               <div class="paper-links">
               <a href="https://arxiv.org/abs/2608.16320" target="_blank" rel="noopener">PDF</a>
               <a href="https://unix-ai-lab.github.io/StreamOPD/" target="_blank" rel="noopener">Page</a>
@@ -324,7 +355,7 @@
               <p class="paper-authors"><span class="me">Keming Wu</span>, Yijing Cui, Wenhan Xue, Qijie Wang, Xuan Luo, Zhiyuan Feng, Zuhao Yang, Sudong Wang, Sicong Jiang, Haowei Zhu, Zihan Wang, Ping Nie, Wenhu Chen, Bin Wang</p>
             </div>
             <div class="paper-side">
-              <span class="thread-tag">Reward &amp; Eval</span>
+              <a class="thread-tag" href="#rewards">02 &middot; Evaluation &uarr;</a>
               <div class="paper-links">
               <a href="https://arxiv.org/abs/2605.10434" target="_blank" rel="noopener">PDF</a>
               <a href="https://unix-ai-lab.github.io/WorldReasonBench/" target="_blank" rel="noopener">Page</a>
@@ -339,7 +370,7 @@
               <p class="paper-authors"><span class="me">Keming Wu</span>, Sicong Jiang, Max Ku, Ping Nie, Minghao Liu, Wenhu Chen</p>
             </div>
             <div class="paper-side">
-              <span class="thread-tag">Reward &amp; Eval</span>
+              <a class="thread-tag" href="#rewards">02 &middot; Reward modeling &uarr;</a>
               <div class="paper-links">
               <a href="https://arxiv.org/abs/2509.26346" target="_blank" rel="noopener">PDF</a>
               <a href="https://tiger-ai-lab.github.io/EditReward" target="_blank" rel="noopener">Page</a>
@@ -360,14 +391,14 @@
               </div>
             </div>
           </article>
-          <article class="paper t-rl" data-cat="rl" data-first="false">
+          <article id="paravt" class="paper t-rl" data-cat="rl" data-first="false">
             <div class="paper-main">
               <h3 class="paper-title"><a href="https://arxiv.org/abs/2605.20342" target="_blank" rel="noopener">ParaVT: Taming the Tool Prior Paradox for Parallel Tool Use in Agentic Video Reinforcement Learning</a></h3>
               <div class="paper-meta"><span class="venue">NeurIPS 2026</span></div>
               <p class="paper-authors">Zuhao Yang, Kaichen Zhang, Sudong Wang, <span class="me">Keming Wu</span>, Zhongyu Yang, Bo Li, Xiaojuan Qi, Shijian Lu, Xingxuan Li, Lidong Bing</p>
             </div>
             <div class="paper-side">
-              <span class="thread-tag">Agentic RL</span>
+              <a class="thread-tag" href="#agents">03 &middot; Agentic RL &uarr;</a>
               <div class="paper-links">
               <a href="https://arxiv.org/abs/2605.20342" target="_blank" rel="noopener">PDF</a>
               <a href="https://evolvinglmms-lab.github.io/ParaVT/" target="_blank" rel="noopener">Page</a>
@@ -409,7 +440,7 @@
               <p class="paper-authors">Zuhao Yang*, Sudong Wang*, Kaichen Zhang*, <span class="me">Keming Wu</span>, Sicong Leng, Yifan Zhang, Bo Li, Chengwei Qin, Shijian Lu, Xingxuan Li, Lidong Bing</p>
             </div>
             <div class="paper-side">
-              <span class="thread-tag">Agentic RL</span>
+              <a class="thread-tag" href="#agents">03 &middot; Agentic RL &uarr;</a>
               <div class="paper-links">
               <a href="https://arxiv.org/abs/2511.20785" target="_blank" rel="noopener">PDF</a>
               <a href="https://evolvinglmms-lab.github.io/LongVT/" target="_blank" rel="noopener">Page</a>
@@ -475,7 +506,7 @@
               <p class="paper-authors"><span class="me">Keming Wu</span>, Junwen Chen, Zhanhao Liang, Yinuo Wang, Ji Li, Chao Zhang, Bin Wang, Yuhui Yuan</p>
             </div>
             <div class="paper-side">
-              <span class="thread-tag">Gen &amp; World Models</span>
+              <a class="thread-tag" href="#generation">01 &middot; Generation &uarr;</a>
               <div class="paper-links">
               <a href="https://hybrid-layout-msra.github.io/" target="_blank" rel="noopener">Page</a>
               <a href="https://github.com/KemingWu/HybridLayout" target="_blank" rel="noopener">Code</a>
@@ -572,14 +603,14 @@
               </div>
             </div>
           </article>
-          <article class="paper t-old" data-cat="earlier" data-first="true">
+          <article id="uncertainty" class="paper t-old" data-cat="earlier" data-first="true">
             <div class="paper-main">
               <h3 class="paper-title"><a href="https://ieeexplore.ieee.org/abstract/document/10770823/" target="_blank" rel="noopener">A Fractal-based Complex Belief Entropy for Uncertainty Measure in Complex Evidence Theory</a></h3>
               <div class="paper-meta"><span class="venue">IEEE TSMC: Systems 2024</span><span class="role">&#10022; First Author</span></div>
               <p class="paper-authors"><span class="me">Keming Wu</span>, Fuyuan Xiao, Yi Zhang</p>
             </div>
             <div class="paper-side">
-              <span class="thread-tag">Earlier Work</span>
+              <a class="thread-tag" href="#research">Early work &middot; Uncertainty &uarr;</a>
               <div class="paper-links">
               <a href="https://ieeexplore.ieee.org/abstract/document/10770823/" target="_blank" rel="noopener">PDF</a>
               </div>
@@ -697,7 +728,7 @@
       </div>
       <div class="footer-cta reveal">
         <h2 class="display">Let&rsquo;s <em>talk</em></h2>
-        <p>Have an example where a model missed something obvious to you? I&rsquo;d love to see it. I&rsquo;m also open to research collaborations.</p>
+        <p>Working on multimodal agents, reward modeling or streaming video? I&rsquo;d love to hear about the moments your models miss and how you get them to look again.</p>
         <div class="contact-line"><a href="mailto:wukeming0608@gmail.com">wukeming0608@gmail.com</a><button class="copy-btn" type="button" data-copy="wukeming0608@gmail.com">Copy</button></div>
         <div class="contact-line"><a href="mailto:wukm25@mails.tsinghua.edu.cn">wukm25@mails.tsinghua.edu.cn</a><button class="copy-btn" type="button" data-copy="wukm25@mails.tsinghua.edu.cn">Copy</button></div>
       </div>
@@ -712,6 +743,6 @@
 
   </main>
 
-  <script src="main.js?v=20261217"></script>
+  <script src="main.js?v=20261217b"></script>
 </body>
 </html>

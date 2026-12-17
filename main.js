@@ -87,8 +87,8 @@
       return paper;
     }
   }
-  $$('.thread p a[href^="#"]').forEach(function (link) {
-    link.addEventListener('click', function () { revealPaper(link.hash); });
+  $$('#research a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function () { revealPaper(link.getAttribute('href')); });
   });
   window.addEventListener('hashchange', function () {
     var paper = revealPaper(window.location.hash);
@@ -133,7 +133,7 @@
   });
 
   /* ================= Research threads light up their lobe of the loop ================= */
-  $$('.thread').forEach(function (th) {
+  $$('[data-lobe]').forEach(function (th) {
     var lobe = +th.getAttribute('data-lobe');
     function highlight() { highlightedLobe = lobe; }
     function reset() { highlightedLobe = -1; }
